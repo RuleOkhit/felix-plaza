@@ -58,10 +58,12 @@ export type FelixEvent = {
   placeholderLandscape?: boolean;
   /**
    * The loading animation when this is the featured event: Naruto's swirl
-   * (the default), dandiya sticks striking in rhythm for a festive one, or
-   * a gem drawing itself in gold for a jewellery one.
+   * (the default), dandiya sticks striking in rhythm for a festive one, a
+   * gem drawing itself in gold for a jewellery one, Coffee Fest's latte, or
+   * the Christmas scene (which is made for that creative alone and has a
+   * hero of its own, components/events/ChristmasHero).
    */
-  opener?: "swirl" | "dandiya" | "jewel" | "coffee";
+  opener?: "swirl" | "dandiya" | "jewel" | "coffee" | "christmas";
   /** Show the tall poster on the events listing even on desktop (for very wide creatives) */
   card?: "portrait";
 };
@@ -70,21 +72,43 @@ const WHERE: EventFact = { label: "Where", value: "Felix Plaza, Sector 82A, Guru
 
 export const EVENTS: FelixEvent[] = [
   {
+    slug: "paris-lights-christmas-nights",
+    title: "Paris Lights & Christmas Nights",
+    month: "2026-12",
+    when: "12–31 December 2026",
+    dates: { start: "2026-12-12", end: "2026-12-31" },
+    summary: "Paris called. Santa answered. And Christmas is taking over Felix Plaza!",
+    description: [
+      "Something magical is on its way, with twinkling lights, festive nights and surprises waiting to be unwrapped.",
+      "Ready for a little Christmas wonder? Stay tuned!",
+    ],
+    facts: [
+      { label: "When", value: "12–31 December 2026" },
+      WHERE,
+    ],
+    theme: { from: "#e8b54a", to: "#a3181c" },
+    poster: {
+      portrait: { src: "/images/events/paris-christmas/portrait.webp", width: 810, height: 1440 },
+      landscape: { src: "/images/events/paris-christmas/landscape.webp", width: 2430, height: 1080 },
+    },
+    opener: "christmas",
+  },
+  {
     slug: "coffee-fest",
     title: "Coffee Fest",
     subtitle: "Coffee Lover's Paradise",
     month: "2026-11",
     when: "27–29 November 2026",
     dates: { start: "2026-11-27", end: "2026-11-29" },
-    summary: "Coffee plans? Felix Plaza has three days brewing.",
+    summary: "Three days of good coffee and good company at Felix Plaza.",
     description: [
-      "From your favourite coffee pours to live music, workshops, creative corners and challenges, Coffee Fest brings three days of good vibes to Felix Plaza.",
-      "Join a brewing demonstration or a latte art workshop, take the blind taste challenge, paint a mug or a bag, and stay for the tastings and live performances. Bring a friend for a cup, or three.",
+      "Coffee Fest brought coffee lovers together at Felix Plaza for three days of fresh brews, workshops, live music and creative corners.",
+      "Visitors explored The Great Indian Brew stalls, picked up a cup with friends, and sat down to paint little canvases of their own.",
     ],
     facts: [
       { label: "When", value: "27–29 November 2026" },
       WHERE,
-      { label: "Highlights", value: "Brewing demonstrations, latte art workshop, tasting sessions, blind taste challenge, mug and bag painting, live music, photo booth" },
+      { label: "Highlights", value: "Coffee stalls and tastings, workshops, painting, live music, photo booth" },
     ],
     theme: { from: "#c98a4b", to: "#3a1e12" },
     poster: {
@@ -93,6 +117,13 @@ export const EVENTS: FelixEvent[] = [
     },
     opener: "coffee",
     card: "portrait",
+    gallery: [
+      { src: "/images/events/coffee-fest/photo-1.webp", width: 1600, height: 1340 },
+      { src: "/images/events/coffee-fest/photo-2.webp", width: 1201, height: 1600 },
+      { src: "/images/events/coffee-fest/photo-3.webp", width: 1600, height: 1395 },
+      { src: "/images/events/coffee-fest/photo-4.webp", width: 1600, height: 1199 },
+      { src: "/images/events/coffee-fest/photo-5.webp", width: 1377, height: 1600 },
+    ],
   },
   {
     slug: "meet-the-masters",
@@ -470,7 +501,7 @@ export const EVENTS: FelixEvent[] = [
  */
 
 /** The event the page opens on. */
-export const FEATURED_EVENT_SLUG = "coffee-fest";
+export const FEATURED_EVENT_SLUG = "paris-lights-christmas-nights";
 
 export function getEvent(slug: string) {
   return EVENTS.find((e) => e.slug === slug);

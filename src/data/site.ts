@@ -2,6 +2,14 @@
 // Global site configuration — the single place to change brand-level details.
 // ---------------------------------------------------------------------------
 
+/**
+ * Pages that open on full-screen artwork running up under the header, which
+ * is see-through there until the page is scrolled. "/events" is here for the
+ * Christmas hero (components/events/ChristmasHero); take it out when the
+ * events page goes back to another hero or a plain heading.
+ */
+export const HERO_PAGES = ["/", "/events"];
+
 export const SITE = {
   name: "Felix Plaza",
   tagline: "Shopping, Dining and Entertainment in Gurugram",

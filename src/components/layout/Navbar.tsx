@@ -5,19 +5,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BRAND, NAV_LINKS, SITE, whatsappLink } from "@/data/site";
+import { BRAND, HERO_PAGES, NAV_LINKS, SITE, whatsappLink } from "@/data/site";
 import { EASE } from "@/lib/motion";
 import SearchOverlay from "./SearchOverlay";
 
 // Fixed header: transparent over the hero, gains a solid surface + shadow
-// once the page scrolls. On inner pages (no full-height hero) it is always
-// solid. Mobile uses an off-canvas panel sliding in from the right.
+// once the page scrolls. On pages without a full-height hero (see HERO_PAGES)
+// it is always solid. Mobile uses an off-canvas panel sliding in from the right.
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
-  const overHero = pathname === "/" && !scrolled;
+  const overHero = HERO_PAGES.includes(pathname.replace(/(.)\/$/, "$1")) && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
