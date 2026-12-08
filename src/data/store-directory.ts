@@ -75,7 +75,7 @@ export const DINE_FILTERS: CategoryFilter[] = [
   { key: "cafe", label: "Cafe", icon: "<path d=\"M5 3h11v9a4 4 0 0 1-8 0V3M2 21h16\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M16 5h2a2 2 0 0 1 0 4h-2\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>" },
 ];
 
-/* 86 stores — food, cafés, restaurants and entertainment excluded. */
+/* 87 stores — food, cafés, restaurants and entertainment excluded. */
 export const SHOP_STORES: DirectoryStore[] = [
   { name: "ADIDAS", slug: "adidas", cat: "sportswear", floors: ["1f"], logo: "/images/logos/adidas.webp" },
   { name: "ALDO", slug: "aldo", cat: "footwear", floors: ["gf"], logo: "/images/logos/aldo.webp" },
@@ -105,6 +105,7 @@ export const SHOP_STORES: DirectoryStore[] = [
   { name: "GIVA", slug: "giva", cat: "jewellery", floors: ["gf"], logo: "/images/logos/giva.webp" },
   { name: "GO COLORS", slug: "go-colors", cat: "apparel", floors: ["2f"], logo: "/images/logos/go-colors.webp" },
   { name: "H&M", slug: "h-and-m", cat: "apparel", floors: ["gf","1f"], logo: "/images/logos/h-and-m.webp" },
+  { name: "HAMLEYS", slug: "hamleys", cat: "kids", floors: ["2f"], logo: "/images/logos/hamleys.webp", bg: "#e51a37" },
   { name: "HAPPYNEST", slug: "happynest", cat: "home", floors: ["con"], logo: "/images/logos/happynest.webp", bg: "#597a65" },
   { name: "HELIOS", slug: "helios", cat: "watches", floors: ["gf"], logo: "/images/logos/helios.webp" },
   { name: "HIDESIGN", slug: "hidesign", cat: "bags", floors: ["gf"], logo: "/images/logos/hidesign.webp" },

@@ -370,6 +370,11 @@ export const STORE_COPY: Record<string, StoreCopy> = {
   },
 
   /* ------------------------------------------------------------ KIDS */
+  hamleys: {
+    tagline: "The Finest Toy Shop In The World",
+    description:
+      "Hamleys is the famous toy store from London, with toys, games, soft toys, puzzles and gifts for kids of all ages.",
+  },
   "purple-united-kids": {
     tagline: "Fashion For Kids",
     description:
