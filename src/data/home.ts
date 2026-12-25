@@ -98,7 +98,7 @@ export type EntertainCard = {
 const ENTERTAINMENT_BLURBS: Record<string, string> = {
   cinepolis: "The latest blockbusters on the big screen.",
   funcity: "Rides and arcade games for toddlers to teens.",
-  "fun-block": "Soft play and climbing for younger children.",
+  "fun-block": "Indoor play and learning for ages 1 to 8.",
   "game-x": "Arcade games, VR and bowling, with food on site.",
 };
 

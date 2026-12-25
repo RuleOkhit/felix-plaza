@@ -80,9 +80,11 @@ export default function StoreProfile({
                   About {store.name}
                 </h2>
               </div>
-              <p className="mt-6 text-lg leading-relaxed text-ink/75 md:text-[19px] md:leading-[1.75]">
-                {store.description}
-              </p>
+              <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75 md:text-[19px] md:leading-[1.75]">
+                {(store.about ?? [store.description]).map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
             </Reveal>
             <StoreOffers storeName={store.name} offers={offers} upcoming={upcomingOffers} />
           </div>

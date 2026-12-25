@@ -40,6 +40,8 @@ export type Store = {
   heroArt: string;
   tagline: string;
   description: string;
+  /** The store's own longer write up, where it has sent one */
+  about?: string[];
   hours: StoreHours[];
   opensAt: number;
   closesAt: number;
@@ -98,6 +100,7 @@ function build(entry: DirectoryStore, section: Store["section"]): Store {
     heroArt: heroArtFor(entry.slug),
     tagline: copy?.tagline ?? "",
     description: copy?.description ?? "",
+    about: copy?.about,
     hours: STORE_HOURS,
     opensAt: OPENS_AT,
     closesAt: CLOSES_AT,

@@ -13,7 +13,12 @@
 // House style: plain words, no em dashes, no marketing filler.
 // ---------------------------------------------------------------------------
 
-export type StoreCopy = { tagline: string; description: string };
+export type StoreCopy = {
+  tagline: string;
+  description: string;
+  /** A longer write up from the store itself, a paragraph each, shown on its page instead */
+  about?: string[];
+};
 
 export const STORE_COPY: Record<string, StoreCopy> = {
   /* --------------------------------------------------------- APPAREL */
@@ -599,9 +604,15 @@ export const STORE_COPY: Record<string, StoreCopy> = {
       "Cinépolis shows the latest films on the big screen.",
   },
   "fun-block": {
-    tagline: "Soft Play For Kids",
+    tagline: "Indoor Play And Learning",
     description:
-      "Fun Block is a soft play area for younger children, with climbing and play zones.",
+      "FunBlock is a premium indoor play and learning destination for children aged 1–8 years, with purposeful, screen-free play.",
+    about: [
+      "FunBlock is a premium indoor play and learning destination designed for children aged 1–8 years, where fun and development come together through purposeful, screen-free play.",
+      "From building blocks, role play and obstacle courses to music, movement, sensory play and creative activities, every experience is designed to encourage curiosity, imagination and active learning.",
+      "At FunBlock, Felix Plaza, children get a safe and engaging space to explore, play and discover, while parents can relax and enjoy quality family time.",
+      "Visit us on the 2nd Floor at Felix Plaza and let the little adventures begin!",
+    ],
   },
   funcity: {
     tagline: "Family Entertainment",

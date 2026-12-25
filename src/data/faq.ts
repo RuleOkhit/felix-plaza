@@ -55,7 +55,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What is there for kids at Felix Plaza?",
-    a: "FunCity has rides and arcade games, Fun Block is soft play for younger children, and Game X has arcade games, VR and bowling. Free prams and a baby feeding room are available.",
+    a: "FunCity has rides and arcade games, Fun Block is indoor play and learning for ages 1 to 8, and Game X has arcade games, VR and bowling. Free prams and a baby feeding room are available.",
     links: [
       { text: "FunCity", href: "/entertain/funcity" },
       { text: "Fun Block", href: "/entertain/fun-block" },
