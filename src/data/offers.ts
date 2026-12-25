@@ -52,6 +52,71 @@ export type Offer = {
 // at the end of that day, India time (ends "2026-11-15" = gone from 16 Nov).
 // Ordered as they appear on the page; ended ones drop out and the rest close up.
 const OFFERS: Offer[] = [
+  // ----- Christmas and end of season 2026 (no last day given: take down when they finish) -----
+  {
+    slug: "h-and-m-sale",
+    store: "h-and-m",
+    title: "Up to 50% Off",
+    detail: "The sale is on",
+    terms: "T&C apply. Offer may vary in store and online",
+    poster: { src: "/images/offers/h-and-m-sale.webp", width: 1080, height: 1080 },
+  },
+  {
+    slug: "marks-and-spencer-sale",
+    store: "marks-and-spencer",
+    title: "Up to 50% Off",
+    detail: "Plus a ₹750 gift voucher when you spend ₹5,999",
+    terms: "On selected lines. T&C apply",
+    poster: { src: "/images/offers/marks-and-spencer-sale.webp", width: 900, height: 1600 },
+  },
+  {
+    slug: "lifestyle-flat-50",
+    store: "lifestyle",
+    title: "Flat 50% Off",
+    detail: "Now on at Lifestyle",
+    terms: "T&C apply",
+    poster: { src: "/images/offers/lifestyle-flat-50.webp", width: 720, height: 1280 },
+  },
+  {
+    slug: "biba-end-of-season",
+    store: "biba",
+    title: "Up to 50% Off",
+    detail: "The End of Season Sale",
+    poster: { src: "/images/offers/biba-eoss.webp", width: 856, height: 1280 },
+  },
+  {
+    slug: "nykaa-christmas-beauty-sale",
+    store: "nykaa-luxe",
+    title: "Up to 50% Off",
+    detail: "Magical Christmas Beauty Sale",
+    terms: "T&C apply",
+    poster: { src: "/images/offers/nykaa-christmas.webp", width: 900, height: 1600 },
+  },
+  {
+    slug: "the-bear-house-best-of-season",
+    store: "the-bear-house",
+    title: "Up to 40% Off",
+    detail: "Best of Season Sale",
+    terms: "T&C apply",
+    poster: { src: "/images/offers/the-bear-house-boss.webp", width: 900, height: 1600 },
+  },
+  {
+    slug: "bonkers-corner-avengers-doomsday",
+    store: "bonkers-corner",
+    title: "Avengers: Doomsday Collection",
+    detail: "Shop the collection, in store now",
+    poster: { src: "/images/offers/bonkers-corner-avengers.webp", width: 900, height: 1600 },
+  },
+  {
+    slug: "funcity-triple-deal",
+    store: "funcity",
+    title: "Get 3X Arcade Games",
+    detail: "Games at ₹32, with 3X value on all packages",
+    tagline: "Triple the thrills, triple the fun",
+    terms: "25 December, 8 AM to 12 PM. T&C apply",
+    ends: "2026-12-25",
+    poster: { src: "/images/offers/funcity-triple-deal.webp", width: 1080, height: 1350 },
+  },
   // ----- Black Friday 2026 (to 28 November unless stated) -----
   {
     slug: "biba-black-friday",
