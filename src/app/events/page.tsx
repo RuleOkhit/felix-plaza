@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ChristmasHero from "@/components/events/ChristmasHero";
 import EventsHero from "@/components/events/EventsHero";
 import EventMonths from "@/components/events/EventMonths";
+import PetsHero from "@/components/events/PetsHero";
 import { FEATURED_EVENT_SLUG, eventGroups, getEvent } from "@/data/events";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,14 +14,16 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Events: the featured upcoming event full screen (components/events/
-// EventsHero, or ChristmasHero for the Christmas one), then a heading and every event by month. When there is no
-// upcoming event to lead with, remove the hero and give the heading
+// EventsHero, or one made for the event: ChristmasHero, PetsHero), then a
+// heading and every event by month. When there is no upcoming event to lead with, remove the hero and give the heading
 // pt-[112px] md:pt-[148px] instead, so it clears the navigation bar.
 export default function EventsPage() {
   const featured = getEvent(FEATURED_EVENT_SLUG)!;
+  const Hero =
+    featured.opener === "pets" ? PetsHero : featured.opener === "christmas" ? ChristmasHero : EventsHero;
   return (
     <>
-      {featured.opener === "christmas" ? <ChristmasHero event={featured} /> : <EventsHero event={featured} />}
+      <Hero event={featured} />
 
       <h1 className="px-4 pb-3 pt-16 text-center font-display text-[24px] uppercase leading-tight tracking-[0.14em] text-ink/85 md:pb-3 md:pt-24 md:text-[32px]">
         Events at Felix Plaza

@@ -5,8 +5,8 @@
 /**
  * Pages that open on full-screen artwork running up under the header, which
  * is see-through there until the page is scrolled. "/events" is here for the
- * Christmas hero (components/events/ChristmasHero); take it out when the
- * events page goes back to another hero or a plain heading.
+ * pets hero (components/events/PetsHero), and the Christmas one before it;
+ * take it out when the events page goes back to EventsHero or a plain heading.
  */
 export const HERO_PAGES = ["/", "/events"];
 

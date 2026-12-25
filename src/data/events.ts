@@ -60,10 +60,10 @@ export type FelixEvent = {
    * The loading animation when this is the featured event: Naruto's swirl
    * (the default), dandiya sticks striking in rhythm for a festive one, a
    * gem drawing itself in gold for a jewellery one, Coffee Fest's latte, or
-   * the Christmas scene (which is made for that creative alone and has a
-   * hero of its own, components/events/ChristmasHero).
+   * the Christmas and pets scenes (each made for its own creative alone, with
+   * a hero of its own: components/events/ChristmasHero and PetsHero).
    */
-  opener?: "swirl" | "dandiya" | "jewel" | "coffee" | "christmas";
+  opener?: "swirl" | "dandiya" | "jewel" | "coffee" | "christmas" | "pets";
   /** Show the tall poster on the events listing even on desktop (for very wide creatives) */
   card?: "portrait";
 };
@@ -72,19 +72,46 @@ const WHERE: EventFact = { label: "Where", value: "Felix Plaza, Sector 82A, Guru
 
 export const EVENTS: FelixEvent[] = [
   {
+    slug: "furry-friends",
+    title: "Christmas Party With Furry Friends",
+    subtitle: "Your Plus-One Has Got Four Paws",
+    month: "2026-12",
+    when: "27 December 2026",
+    dates: { start: "2026-12-27T12:00+05:30", end: "2026-12-27T16:00+05:30" },
+    summary: "Pet parents, your Christmas plans just got pawsome!",
+    description: [
+      "Your furry babies deserve the festive fun too. Bring them along to Felix Plaza and enjoy free pet goodies and grooming worth ₹2,000, with parking on us.",
+      "There are merry rides, exciting activities, Christmas treats and festive stalls to enjoy together. Yes, your plus-one gets all the perks this time.",
+    ],
+    facts: [
+      { label: "When", value: "Sunday, 27 December 2026, 12 PM to 4 PM" },
+      { label: "Where", value: "Front Lawn, Felix Plaza, Sector 82A, Gurugram" },
+      { label: "Free for your pet", value: "Pet goodies and grooming worth ₹2,000" },
+      { label: "Parking", value: "On us" },
+      { label: "Highlights", value: "Merry rides, exciting activities, Christmas treats, festive stalls" },
+    ],
+    theme: { from: "#1f8f57", to: "#b80f0b" },
+    poster: {
+      portrait: { src: "/images/events/furry-friends/portrait.webp", width: 1080, height: 1920 },
+      landscape: { src: "/images/events/furry-friends/landscape.webp", width: 1920, height: 1080 },
+    },
+    opener: "pets",
+  },
+  {
     slug: "paris-lights-christmas-nights",
     title: "Paris Lights & Christmas Nights",
     month: "2026-12",
     when: "12–31 December 2026",
     dates: { start: "2026-12-12", end: "2026-12-31" },
-    summary: "Paris called. Santa answered. And Christmas is taking over Felix Plaza!",
+    summary: "Paris called. Santa answered. And Christmas took over Felix Plaza!",
     description: [
-      "Something magical is on its way, with twinkling lights, festive nights and surprises waiting to be unwrapped.",
-      "Ready for a little Christmas wonder? Stay tuned!",
+      "A glowing Eiffel Tower wrapped in garlands lit up the atrium this Christmas, with a little Paris café, Santa, and plenty of spots for a photo.",
+      "The festive nights brought performances under the tower, a giant Christmas tree outdoors, and a Christmas market on the lawn.",
     ],
     facts: [
       { label: "When", value: "12–31 December 2026" },
       WHERE,
+      { label: "Highlights", value: "Eiffel Tower and Paris café, Santa, live performances, Christmas tree, Christmas market" },
     ],
     theme: { from: "#e8b54a", to: "#a3181c" },
     poster: {
@@ -92,6 +119,16 @@ export const EVENTS: FelixEvent[] = [
       landscape: { src: "/images/events/paris-christmas/landscape.webp", width: 2430, height: 1080 },
     },
     opener: "christmas",
+    gallery: [
+      { src: "/images/events/paris-christmas/photo-1.webp", width: 1600, height: 1067 },
+      { src: "/images/events/paris-christmas/photo-2.webp", width: 1067, height: 1600 },
+      { src: "/images/events/paris-christmas/photo-3.webp", width: 1067, height: 1600 },
+      { src: "/images/events/paris-christmas/photo-4.webp", width: 1600, height: 900 },
+      { src: "/images/events/paris-christmas/photo-5.webp", width: 1067, height: 1600 },
+      { src: "/images/events/paris-christmas/photo-6.webp", width: 1067, height: 1600 },
+      { src: "/images/events/paris-christmas/photo-7.webp", width: 1600, height: 900 },
+      { src: "/images/events/paris-christmas/photo-8.webp", width: 1200, height: 1600 },
+    ],
   },
   {
     slug: "coffee-fest",
@@ -501,7 +538,7 @@ export const EVENTS: FelixEvent[] = [
  */
 
 /** The event the page opens on. */
-export const FEATURED_EVENT_SLUG = "paris-lights-christmas-nights";
+export const FEATURED_EVENT_SLUG = "furry-friends";
 
 export function getEvent(slug: string) {
   return EVENTS.find((e) => e.slug === slug);
